@@ -1,0 +1,8 @@
+d=2, n=2, f=2: filter identity, entropy defect, three remainders
+d=3, n=3, f=2: filter identity, entropy defect, three remainders
+d=4, n=2, f=4: filter identity, entropy defect, three remainders
+d=5, n=3, f=4: filter identity, entropy defect, three remainders
+d=2, m=2: exterior model, block relations, marginal injectivity
+d=4, m=3: exterior model, block relations, marginal injectivity
+d=6, m=4: exterior model, block relations, marginal injectivity
+All matrix checks passed.

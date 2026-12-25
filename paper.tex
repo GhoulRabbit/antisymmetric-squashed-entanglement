@@ -1,0 +1,543 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sq}{E_{\mathrm{sq}}}
+\newcommand{\ppt}{E_{D,\mathrm{PPT}}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\pn}{\mathcal P}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\End}{End}
+\hypersetup{pdftitle={A parity gap and rigidity for the squashed entanglement of antisymmetric states},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries A parity gap and rigidity for the squashed\\ entanglement of antisymmetric states\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 25 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer Wilde's question about the attainability of his lower bound in the negative for every odd local dimension. The squashed entanglement of the antisymmetric state equals its PPT-distillable entanglement if and only if the local dimension is even. In odd dimension we give an inverse-polynomial lower bound on the gap, uniform in the dimension of the conditioning system. In even dimension we prove a power-law stability theorem. Up to an isometry on the conditioning system, every nearly optimal extension is close in trace norm to the standard antisymmetric extension tensored with an independent state. In particular, the normalized antisymmetric projection uniquely minimizes squashed entanglement among states on the antisymmetric subspace. The proof extracts a system of matrix relations from the deficit in a filtered relative entropy inequality. At equality a sum of commuting projections must equal $(d/2+1)I$. When $d/2+1$ is integral, the remaining relations determine an exterior power representation.
+
+\section{The parity gap}
+
+Let $A=B=\C^d$ with $d\ge 2$, let $F$ exchange $A$ and $B$, and put $P_\pm=(I\pm F)/2$. Write $\Omega_j$ for the normalized projection onto $\bigwedge^j\C^d$ in $(\C^d)^{\otimes j}$, with $\Omega_0=1$. The antisymmetric state is $\alpha_d=\Omega_2$. Rains \cite[Corollary 5.6]{Rains} computed its distillable entanglement under completely PPT-preserving operations,
+\[
+ \ppt(\alpha_d)=\log_2\frac{d+2}{d}.
+\]
+Wilde \cite[Theorem 6.1]{Wilde} proved that this number lower bounds the squashed entanglement of $\alpha_d$, with equality for even $d$. Wilde asked on page~24 whether an extension outside the antisymmetric family could attain his bound (6.6) in odd dimension.
+
+The dimension of an extension is unrestricted. Even after ruling out every finite-dimensional equality case, one would still have to exclude a sequence of larger and larger extensions with vanishing gap. We give a bound that applies to all those extensions at once.
+
+We use natural logarithms for the von Neumann entropy $H$ and the conditional mutual information
+\[
+ I(A;B|E)_\omega=H(AE)_\omega+H(BE)_\omega-H(E)_\omega-H(ABE)_\omega.
+\]
+Entanglement measures are in bits. Thus $\sq(\rho_{AB})$ is the infimum of $I(A;B|E)_\omega/(2\log 2)$ over finite-dimensional extensions of $\rho_{AB}$ \cite{CW}. Write
+\begin{equation}\label{def:delta}
+ \delta(\omega)= I(A;B|E)_\omega-2\log\frac{d+2}{d}.
+\end{equation}
+We call $\omega_{ABE}$ antisymmetric on $AB$ if $P_-\omega P_-=\omega$, suppressing identity factors. Positivity gives this support condition for every extension of a state supported on $\bigwedge^2\C^d$.
+
+\begin{theorem}\label{thm:gap}
+For every odd $d\ge3$ and every state $\omega_{ABE}$ antisymmetric on $AB$,
+\[
+ \delta(\omega)>(3d)^{-1296}.
+\]
+Consequently
+\begin{equation}\label{eq:bracket}
+ \log_2\frac{d+2}{d}+\frac{(3d)^{-1296}}{2\log 2}
+ \ \le\ \sq(\alpha_d)\ \le\ \frac12\log_2\frac{d+3}{d-1}.
+\end{equation}
+In particular, $\sq(\alpha_d)=\ppt(\alpha_d)$ exactly in even dimension.
+\end{theorem}
+
+The exponent in this estimate is coarse. The upper bound of Christandl, Schuch and Winter \cite[Lemma 6]{CSW} leaves open the exact value in odd dimension. The bounds in \eqref{eq:bracket} hold as well for the squashed entanglement of the Werner--Holevo channel $X\mapsto((\Tr X)I-X^{\mathsf T})/(d-1)$, by \cite[Corollary 6.3]{Wilde}.
+
+\begin{theorem}\label{thm:rigid}
+Let $d$ be even, $m=d/2+1$ and $E_0=\bigwedge^{m-2}\C^d$. There is a constant $C_d$ such that for every $\omega_{ABE}$ antisymmetric on $AB$ there are a space $K$, an isometry $J:E\to E_0\otimes K$, and a state $\tau_K$ with
+\begin{equation}\label{eq:rigid}
+ \big\|J\omega J^*-\Omega_m\otimes\tau_K\big\|_1
+ \le C_d\,\delta(\omega)^{1/576}.
+\end{equation}
+Here $J$ acts only on $E$, and we regard $\Omega_m$ as a state on $ABE_0$. Equality $\delta=0$ holds precisely for states of this form, up to the indicated isometry.
+\end{theorem}
+
+To see the origin of the integer $m$, take $A,B$ to be the first two particles of $\Omega_j$ and give the other $j-2$ particles to $E$. Its $\ell$-particle marginal is $\Omega_\ell$, by unitary invariance and irreducibility of the exterior power. Hence
+\[
+ I(A;B|E)_{\Omega_j}
+ =\log\frac{\binom d{j-1}^{\!2}}{\binom d{j-2}\binom d j}
+ =\log\frac{j(d-j+2)}{(j-1)(d-j+1)}.
+\]
+The continuous minimum occurs at $j=d/2+1$. Taking the nearest integer gives the upper bounds above. For $d=3$ both possible values $j=2,3$ give $\log 3$, whereas Wilde's bound is $2\log(5/3)$. An arbitrary extension has no prescribed particle count. The problem is to find an integer inside it.
+
+Our proof starts from the filter used by Wilde. By keeping the remainder in a resolvent variational formula, we find that the marginal on $AE$ is nearly invariant under conjugation by imaginary powers of the marginal on $E$. This lets us work in blocks with a uniform marginal on $E$. A second remainder then forces approximate matrix identities in each such block. Their diagonal entries give the integer obstruction through a comparison of two matrix exponentials. The off-diagonal entries determine the entire state in the even case.
+
+\section{Three remainders for the antisymmetric filter}
+
+Fix a purification $\psi_{ABEG}$ of $\omega_{ABE}$. With $G$ denoting the purifying system, set
+\[
+ Y=\omega_{AE},\qquad R=\omega_E,\qquad S=\psi_G,\qquad Z=\psi_{BG},
+ \qquad P=\supp\omega_{ABE}.
+\]
+The support symbol denotes the orthogonal projection. We use the same letter for a unit vector and its state when taking a marginal. We restrict $E,G$ to the supports of $R,S$. Since $F\psi=-\psi$, either copy of $Y$ is the corresponding one-particle marginal with $E$. Write
+\[
+ x=\frac{d}{d+2},\qquad r=\frac{2}{d},\qquad
+ Q=x(I-rF)=P_-+\frac{d-2}{d+2}P_+.
+\]
+This is the filter of \cite[(6.7)]{Wilde}. In particular, $Q\psi=\psi$. The identity
+\begin{equation}\label{eq:filter}
+ \Tr_A\big[Q(Y_{AE}\otimes I_B)Q\big]=x^2 I_B\otimes R
+\end{equation}
+follows by expanding the product. The coefficient of the copy of $Y$ on $BE$ is $x^2(dr^2-2r)=0$.
+
+Define positive operators on the purification space by
+\[
+ D=Y_{AE}S_G^{-1},\qquad N=x^2 R_E\,\psi_{AG}^{-1},
+ \qquad M=FNF=x^2 R_E\,Z_{BG}^{-1}.
+\]
+Inverses of singular matrices act on their supports and vanish on the kernels. The vector $\psi$ belongs to the support of each operator. The factors within each product act on disjoint systems. In particular
+\begin{equation}\label{eq:log}
+ \langle\psi,(\log N-\log D)\psi\rangle
+ =2\log x+2H(Y)-H(R)-H(S)=\delta(\omega).
+\end{equation}
+We evaluate logarithms only on the corresponding supports.
+
+\begin{lemma}\label{lem:remainder}
+For $t>0$ write
+\[
+ u=(D+tI)^{-1}\psi,\qquad v=(N+tI)^{-1}\psi,\qquad
+ b(t)=\langle\psi,u-v\rangle .
+\]
+There is a unique $L$ on $BE$ with $L=L\supp\omega_{BE}$ and $v=L\psi$. We have
+\begin{align}
+ b(t)={}&\|(D+tI)^{1/2}(u-Qv)\|^2
+       +t\big(\|v\|^2-\|Qv\|^2\big) \notag\\
+       &+\|Y_{AE}^{1/2} Q L (I-P)\|_{\HS}^2, \label{eq:remainder}\\
+ \delta(\omega)={}&\int_0^\infty b(t)\,dt. \label{eq:int}
+\end{align}
+In particular, $\delta(\omega)\ge0$ and
+\begin{equation}\label{eq:dm}
+ \|(D+tI)^{-1}\psi-(M+tI)^{-1}\psi\|^2
+ \le d\, b(t)/t.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The Schmidt decomposition across $BE:AG$ identifies vectors in $BE\otimes\operatorname{ran}(\supp\psi_{AG})$ with $L\psi$ for the indicated operators $L$. It gives
+\[
+ \langle v,Nv\rangle=x^2\Tr_{BE}\big[L^*(I_B\otimes R)L\big].
+\]
+Indeed the inverse Schmidt weights in $\psi_{AG}^{-1}$ cancel the weights of the columns of $L$. Across $ABE:G$ the corresponding calculation gives
+\[
+ \langle Qv,DQv\rangle=\Tr_{ABE}\big[Y_{AE} Q L P L^*Q\big].
+\]
+By \eqref{eq:filter}, replacing $P$ by $I$ in the second trace gives the first trace. Their difference is the last squared norm in \eqref{eq:remainder}.
+
+The functional $w\mapsto 2\operatorname{Re}\langle\psi,w\rangle-\langle w,(D+tI)w\rangle$ has maximum $\langle\psi,u\rangle$ at $u$. Its loss at $Qv$ is the first squared norm. Since $\langle\psi,Qv\rangle=\langle\psi,v\rangle$, subtracting $\langle\psi,v\rangle$ now gives \eqref{eq:remainder}. Integration of the scalar resolvent formula for the logarithm gives \eqref{eq:int} by \eqref{eq:log}.
+
+Finally $(M+tI)^{-1}\psi=-Fv$. The eigenvalues of $Q$ give
+\[
+ \|(F+Q)v\|^2=\frac d2\big(\|v\|^2-\|Qv\|^2\big).
+\]
+Apply Cauchy--Schwarz to $u+Fv=(u-Qv)+(Q+F)v$ and use $1+d/2\le d$.
+\end{proof}
+
+\begin{lemma}\label{lem:imag}
+Suppose $0<h\le (32d)^{-1}$ and $\delta(\omega)\le h^{24}$. For $|\tau|\le1$,
+\[
+ \|R^{i\tau}Y R^{-i\tau}-Y\|_1\le120 h^{11}.
+\]
+\end{lemma}
+
+\begin{proof}
+We first give bounds uniform in both auxiliary dimensions. For a state $T_{AK}$ with $\dim A=d$ we have $T\le d I_A\otimes T_K$. Indeed the pinching in a basis of $A$ is an average of $d$ diagonal unitary conjugations, including the identity, and every diagonal block is at most $T_K$. Write $\langle B\rangle=\langle\psi,B\psi\rangle$. Transferring a power of one reduced density matrix to the complementary side of a Schmidt decomposition gives
+\[
+ \langle D\rangle=\Tr[Z^2(I_B\otimes S^{-1})]\le d,\qquad
+ \langle D^{-1}\rangle=\Tr[(\supp Z)(I_B\otimes S)]\le d .
+\]
+The first bound uses $\|(I_B\otimes S^{-1/2})Z^{1/2}\|^2\le d$. The analogous bounds for $M$ are $\langle M\rangle\le dx^2$ and $\langle M^{-1}\rangle\le d/x^2$.
+
+For $a>0$ use
+\[
+ a^{i\tau}-1=\frac{\sin(\pi i\tau)}{\pi}\int_0^\infty
+ t^{i\tau}\left(\frac{1}{1+t}-\frac{1}{a+t}\right)dt .
+\]
+This follows from the beta integral, first with $0<\operatorname{Re} z<1$ in place of $i\tau$ and then by continuity. The prefactor has modulus at most $4$ here. On $[h^{24},h^{-24}]$, the integral of the norm of the resolvent difference on $\psi$ is bounded by
+\[
+ \sqrt{48d\log(1/h)\,\delta(\omega)}\le7h^{11}
+\]
+by \eqref{eq:dm}. For $B=D,M$ use
+\[
+ \|(B+tI)^{-1}\psi\|\le\frac{\sqrt{\langle B^{-1}\rangle}}{2\sqrt t},
+ \qquad
+ \|((B+tI)^{-1}-t^{-1}I)\psi\|
+ \le\frac{\sqrt{\langle B\rangle}}{2t^{3/2}} .
+\]
+Both follow from $a+t\ge2\sqrt{at}$. The two tails together contribute at most $6\sqrt d\,h^{12}$. We conclude that
+$\|D^{i\tau}\psi-M^{i\tau}\psi\|\le60h^{11}$.
+
+The $AE$ marginals of these two unit vectors are $Y$ and $R^{i\tau}YR^{-i\tau}$, respectively. Indeed the other factors act on $BG$, and $Y^{i\tau}$ leaves $Y$ invariant. Extend imaginary powers unitarily on kernels when needed. The trace distance bound follows by taking marginals.
+\end{proof}
+
+\section{Reduction to uniform marginals}
+
+Measuring $E$ may change conditional mutual information in either direction. The point here is that the cost of a particular measurement can be estimated on $AE$ alone. The increase of the entropy of the full state then has the favorable sign.
+
+\begin{proposition}\label{prop:flat}
+Under the assumptions of Lemma~\ref{lem:imag} there is a decomposition $E=\bigoplus_j E_j$ and a state $\bar\omega=\bigoplus_j p_j\omega_j$ antisymmetric on $AB$, with
+\[
+ (\omega_j)_{E_j}=\frac{I_{E_j}}{\dim E_j},\qquad
+ \sum_j p_j\delta(\omega_j)\le26\sqrt h,\qquad
+ \|\omega-\bar\omega\|_1\le 8 h^{1/4}.
+\]
+When $\delta(\omega)=0$ there is such a decomposition with $\omega=\bar\omega$ and all positive-weight blocks of deficit zero.
+\end{proposition}
+
+\begin{proof}
+In an eigenbasis of $R$ write its eigenvalues as $e^{s_i}$. For $B=Y^{1/2}$, denote by $B_{ij}$ its blocks on $A$ and put $w_{ij}=\|B_{ij}\|_{\HS}^2$. Their sum is one. The square root inequality
+$\|U^{1/2}-V^{1/2}\|_{\HS}^2\le\|U-V\|_1$
+for positive matrices follows by testing $U-V$ against the sign of $U^{1/2}-V^{1/2}$. In an eigenbasis of this difference, the diagonal entries of $U^{1/2}+V^{1/2}$ dominate the absolute eigenvalues of the difference. Hence Lemma~\ref{lem:imag} yields
+\[
+ \sum_{ij} w_{ij}|e^{i\tau(s_i-s_j)}-1|^2\le120 h^{11}
+ \qquad (0\le\tau\le1).
+\]
+Integration in $\tau$ and $2(1-\sin v/v)\ge\frac14\min\{v^2,1\}$ give
+\begin{equation}\label{eq:phase}
+ \sum_{ij}w_{ij}\min\{(s_i-s_j)^2,1\}\le480 h^{11}.
+\end{equation}
+The scalar bound follows by the Taylor estimate for $|v|\le1$, monotonicity of $\sin v/v$ on $[1,\pi]$, and $|\sin v|\le1$ thereafter.
+
+Partition the line into intervals of length $h$ with a common shift uniform in $[0,h)$. Let $\pn$ be the pinching by the associated spectral projections of $\log R$. A pair $s_i,s_j$ is separated with probability $\min\{1,|s_i-s_j|/h\}$. By \eqref{eq:phase} and Cauchy--Schwarz,
+\[
+ \mathbb E\|B-\pn B\|_{\HS}^2\le\sqrt{480}\, h^{9/2}.
+\]
+Fix a shift attaining at most this average. Since $(\pn B)^2$ is fixed by $\pn$, trace norm contraction and the Schatten Cauchy--Schwarz inequality give
+\[
+ \|Y-\pn Y\|_1\le2\|B^2-(\pn B)^2\|_1
+ \le4\|B-\pn B\|_{\HS}\le h.
+\]
+
+We use the following consequence of the conditional entropy bound of Winter \cite[Lemma 2]{Winter}. For states of trace distance $\frac12\|\rho-\sigma\|_1\le h$ and $\dim A=d$,
+\[
+ |H(A|K)_\rho-H(A|K)_\sigma|
+ \le 2h\log d+(1+h)H_2\big(h/(1+h)\big)\le 5\sqrt h ,
+\]
+where $H_2$ is binary entropy in nats. The last estimate uses $d\le1/h$ and $h\log(1/h)\le\sqrt h$. Since $\pn$ leaves $R$ fixed, the change in $H(Y)$ is at most $5\sqrt h$. On the other hand
+\begin{align*}
+ 0\le H(\pn\omega)-H(\omega)
+ &=\delta(\omega)-\delta(\pn\omega)+2\big[H(\pn Y)-H(Y)\big].
+\end{align*}
+Both $\delta(\pn\omega)$ and the entropy increase on the left are therefore at most $11\sqrt h$. For a pinching the entropy increase is the relative entropy $D(\omega\|\pn\omega)$, by taking the trace against the block diagonal matrix $\log(\pn\omega)$. Quantum Pinsker gives $\|\omega-\pn\omega\|_1\le\sqrt{22}\,h^{1/4}$.
+
+Write $\pn\omega=\bigoplus_j p_j\sigma_j$. In a block of dimension $n$ the eigenvalues of the normalized marginal $R_j$ have ratio at most $e^h$. Put $K_j=(nR_j)^{-1/2}$. The state $\omega_j=K_j\sigma_j K_j$ has the required uniform marginal and
+\[
+ \|\omega_j-\sigma_j\|_1\le
+ \|K_j-I\|(\|K_j\|+1)\le e^h-1\le2h.
+\]
+The deficit is affine under direct sums flagged in $E$. Applying the conditional entropy estimate to $H(A|E)-H(A|BE)$ in each block costs at most $10\sqrt h$. The asserted bounds follow.
+
+If $\delta=0$, Lemma~\ref{lem:imag} for arbitrarily small $h$ gives $[Y,I_A\otimes R]=0$. Pinch by the individual eigenspaces of $R$. Then $Y$ is unchanged, so the entropy increase of the full state is zero. The pinching fixes $\omega$, and nonnegativity gives the last assertion.
+\end{proof}
+
+\section{A quantitative integer obstruction}
+
+Assume in this section that $R=I_n/n$ and write
+\[
+ T=nY=(a_{ij})_{1\le i,j\le d},\qquad T_1=T_{AE},\qquad T_2=T_{BE}.
+\]
+Then $0\le T\le dI$, $\sum_i a_{ii}=I_n$, and $\|a_{ij}\|\le1$ by positivity of the two by two principal blocks. On all spaces with the $E$ factor use the norm $\|B\|_{2,n}=(\Tr B^*B/n)^{1/2}$, normalized only by the dimension of $E$. Set
+\[
+ K=T_1(I-rF)T_2,\qquad \eta=\|K P_+\|_{2,n}.
+\]
+Since $FKF=K^*$, also $\|P_+K\|_{2,n}=\eta$.
+
+\begin{lemma}\label{lem:eta}
+For a uniform marginal on $E$,
+\[
+ \eta\le9d^3\delta(\omega)^{1/3}.
+\]
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:remainder} we now have $L=f_t(T_2)$, acting on $BE$, where $f_t(a)=a/(x^2+ta)$. This follows by replacing $\psi_{AG}$ on the Schmidt vector by $\omega_{BE}$. The last term of \eqref{eq:remainder} gives
+\[
+ \|T_1^{1/2}Q f_t(T_2)(I-P)\|_{2,n}\le\sqrt{b(t)}.
+\]
+Here $P\le P_-$ and $\|T_1^{1/2}\|_{2,n}=\sqrt d$. Given $s>0$, choose $0<t\le s$ with $b(t)\le\delta(\omega)/s$. On $[0,d]$ we have
+$|a-x^2 f_t(a)|\le s d^2/x^2$. Multiplying on the left by $T_1^{1/2}/x$ gives
+\[
+ \eta\le x\sqrt d\sqrt{\delta(\omega)/s}+s d^3/x^3.
+\]
+Take $s=\delta(\omega)^{1/3}$ for positive deficit, and let $s$ tend to zero otherwise.
+\end{proof}
+
+The next step is algebraic. We give the estimates explicitly to keep the obstruction independent of $n$. Write $u_i=a_{ii}$, $B=T^2$, $m=d/2+1$ and $\rho=2\eta$. In this section $X\simeq_c Y$ means $\|X-Y\|_{2,n}\le c\rho$.
+
+\begin{lemma}\label{lem:projs}
+For $p_i=m u_i$ we have
+\[
+ \sum_i p_i=mI,\qquad
+ \|[p_i,p_j]\|_{2,n}\le 2d^2\rho,\qquad
+ \|p_i^2-p_i\|_{2,n}\le16d^5\rho .
+\]
+\end{lemma}
+
+\begin{proof}
+The $ij,kl$ block of $K$ is $a_{ik}a_{jl}-r\delta_{jk}B_{il}$. Adding its row or column exchange gives, respectively,
+\begin{align}
+ a_{ik}a_{jl}+a_{jk}a_{il}&\simeq_1
+ r(\delta_{jk}B_{il}+\delta_{ik}B_{jl}),\label{eq:rows}\\
+ a_{ik}a_{jl}+a_{il}a_{jk}&\simeq_1
+ r(\delta_{jk}B_{il}+\delta_{jl}B_{ik}).\label{eq:cols}
+\end{align}
+Indeed the sums are blocks of $2P_+K$ and $2KP_+$. Subtraction gives
+\begin{equation}\label{eq:bracket2}
+ [a_{jk},a_{il}]\simeq_2 r(\delta_{ik}B_{jl}-\delta_{jl}B_{ik}).
+\end{equation}
+In particular $[u_i,u_j]\simeq_2 0$. Taking the two row indices equal in \eqref{eq:rows} gives
+\begin{equation}\label{eq:rowequal}
+ u_i a_{ij}\simeq_{1/2} rB_{ij},\qquad
+ a_{ij}u_i\simeq_{1/2}0\quad(i\ne j),
+\end{equation}
+where the first formula holds also for $j=i$. For $i\ne j$ this implies
+\[
+ [a_{ij},a_{ji}]\simeq_3 u_i^2-u_j^2,\qquad
+ u_i a_{ij}a_{ji}\simeq_{7/2}u_i(u_i^2-u_j^2).
+\]
+For the second relation use $\|u_i a_{ji}\|_{2,n}=\|a_{ij}u_i\|_{2,n}$.
+
+Put $V=\sum_j u_j^2$. Expanding $B_{ii}$ gives
+\[
+ u_iB_{ii}=u_i^3+\sum_{j\ne i}u_i a_{ij}a_{ji}
+ \simeq_{7(d-1)/2} (d+1)u_i^3-u_i V .
+\]
+The diagonal relation in \eqref{eq:rowequal} gives $u_iB_{ii}\simeq_{1/(2r)}u_i^3/r$. Combining these bounds yields
+\begin{equation}\label{eq:cubic}
+ m u_i^3\simeq_{4d} u_i V,
+\end{equation}
+since $d+1-1/r=m$. In the exact case the $u_i$ commute. On a common eigenvector every nonzero eigenvalue is then $\sqrt{V/m}$, interpreted on that vector. Their sum is one, forcing exactly $m$ nonzero entries.
+
+For the approximate case observe that $I/d\le V\le I$, by summing $(u_i-I/d)^2$ for the first inequality. Define $W=(V/m)^{1/2}$, so $W\ge I/d$. From $[u_i,V]\simeq_{4d}0$ we get $[u_i,W]\simeq_{4d}0$. Indeed, in a basis diagonalizing $W$, each entry of $[u_i,W]$ is obtained by dividing the corresponding entry of $[u_i,V]$ by $m$ times the sum of two eigenvalues of $W$, at least $2m/d$. Now
+\[
+ u_i(u_i-W)(u_i+W)=u_i(u_i^2-W^2)+u_i[u_i,W].
+\]
+By \eqref{eq:cubic} and $\|(u_i+W)^{-1}\|\le d$ this gives
+$u_i^2\simeq_{8d^2}u_iW$. Summing over $i$ yields $V\simeq_{8d^3} W$. Since $V=mW^2$, we obtain $mW\simeq_{8d^4}I$. Substitution gives $m u_i^2\simeq_{16d^4}u_i$. Scaling by $m\le d$ finishes the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:odd}
+For odd $d$ and a uniform marginal on $E$,
+\[
+ \eta\ge (250d^6)^{-1},\qquad
+ \delta(\omega)\ge(2250 d^9)^{-3}.
+\]
+\end{proposition}
+
+\begin{proof}
+The ordered product of the exponentials $e^{2\pi i p_j}$ is close to $I$ because each $p_j$ is close to a projection. It is also close to $-I$ because the $p_j$ nearly commute and sum to a half-integer multiple of $I$.
+
+In detail, $|e^{2\pi i y}-1|\le4\pi |y^2-y|$ for real $y$, by taking the nearer of $0,1$. For self-adjoint $U,V$,
+\[
+ \|e^{i(U+V)}-e^{iU}e^{iV}\|_{2,n}
+ \le \tfrac12\|[U,V]\|_{2,n}.
+\]
+To see this, differentiate $e^{i(1-t)(U+V)}e^{itU}e^{itV}$ and use
+$\|[e^{itU},V]\|_{2,n}\le t\|[U,V]\|_{2,n}$ for $0\le t\le1$, obtained by integration. Telescoping both comparisons gives
+\begin{align*}
+ 2&=\|e^{2\pi i\sum p_j}-I\|_{2,n}\\
+ &\le 2\pi^2\sum_{i<j}\|[p_i,p_j]\|_{2,n}
+      +4\pi\sum_j\|p_j^2-p_j\|_{2,n}\\
+ &\le (2\pi^2d^4+64\pi d^6)\rho\le250d^6\rho .
+\end{align*}
+Use $\rho=2\eta$ and Lemma~\ref{lem:eta}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+If $\delta(\omega)\le(3d)^{-1296}$, take $h=(3d)^{-54}$ in Proposition~\ref{prop:flat}. Some uniform block then has deficit at most $26(3d)^{-27}$. This contradicts Proposition~\ref{prop:odd}, since $26\cdot2250^3<3^{27}$. The claims about $\alpha_d$ follow from the definition of squashed entanglement and the exterior power calculation in Section~1.
+\end{proof}
+
+\section{The exterior power representation in even dimension}
+
+Suppose $d$ is even. Keep $m=d/2+1$ and set $k=d-m=m-2$, $E_0=\bigwedge^k\C^d$ and $q=\dim E_0=\binom dm$. We continue to assume a uniform marginal on $E$. All constants implicit in $O_d$ depend only on $d$, including when $n$ varies.
+
+For $1\le i\le d$ let $c_i$ be contraction by the $i$th coordinate on the exterior algebra with its standard orthonormal basis. Thus
+$c_i c_j^*+c_j^*c_i=\delta_{ij}I$. On $E_0$ set
+\begin{equation}\label{eq:model}
+ H_{ij}=\delta_{ij}I-c_j^*c_i=c_i c_j^*.
+\end{equation}
+These are the images of the elementary matrices under the Lie algebra representation on $\det\otimes(\bigwedge^k\C^d)^*$, written in the dual exterior basis. This representation is equivalent to $\bigwedge^m\C^d$. The isometry
+\[
+ \bigwedge^{k+1}\C^d\ \longrightarrow\ \C^d\otimes E_0,\qquad
+ v\longmapsto\frac{1}{\sqrt{k+1}}\sum_i e_i\otimes c_i v
+\]
+is the usual inclusion of antisymmetric tensors. Its range projection has $ij$ block $H_{ij}/(k+1)$. In particular
+\begin{equation}\label{eq:canonical}
+ q\Omega_{m-1}=\frac1m(H_{ij})_{ij},
+\end{equation}
+since $(k+1)\binom d{k+1}=m q$.
+
+\begin{lemma}\label{lem:lie}
+The universal complex unital algebra with generators $z_{ij}$ and relations
+\begin{equation}\label{eq:Lie}
+ [z_{ij},z_{ab}]=\delta_{ja}z_{ib}-\delta_{ib}z_{aj},\qquad
+ z_{ii}^2=z_{ii},\qquad \sum_i z_{ii}=mI
+\end{equation}
+is $\End(E_0)$ under $z_{ij}\mapsto H_{ij}$. The involution $z_{ij}^*=z_{ji}$ agrees with the matrix adjoint.
+\end{lemma}
+
+\begin{proof}
+For $i\ne j$ the relation $[z_{ii},z_{ij}]=z_{ij}$ with $z_{ii}$ idempotent forces $z_{ij}=z_{ii}z_{ij}(1-z_{ii})$, hence $z_{ij}^2=0$. Reordering by the commutator relations expresses every word as a linear combination of ordered words, with each exponent at most one. Thus the algebra is finite-dimensional.
+
+On the left regular module the generators act by a representation of $\mathfrak{gl}_d$. Its central scalar matrix acts by $m$, so complete reducibility for $\mathfrak{sl}_d$ gives a direct sum of irreducibles. The diagonal generators are commuting idempotents, hence every highest weight has exactly $m$ entries equal to one and the rest zero. Dominance orders the ones first. By highest weight classification this is precisely the exterior power above \cite[\S27]{Lie}. Thus any identity in that model holds on the faithful regular module. Conversely the model satisfies \eqref{eq:Lie} and generates its full matrix algebra. Indeed the diagonal projections separate the exterior basis vectors and an off-diagonal generator exchanges one occupied index with an unoccupied one, up to sign. Such exchanges connect all $k$-subsets. The adjoint assertion follows from \eqref{eq:model}.
+\end{proof}
+
+We use a finite-dimensional perturbation argument. We include details because a loss depending on the dimension of the auxiliary space would invalidate the conclusion.
+
+\begin{lemma}\label{lem:matrixunits}
+Fix $d,m$ as above. Let $L_{ij}=L_{ji}^*$ be matrices on $\C^n$ of operator norm at most $d$ for which every relation in \eqref{eq:Lie} has error at most $\epsilon$ in $\|\cdot\|_{2,n}$. For sufficiently small $\epsilon$ depending only on $d$, there is an orthogonal decomposition
+\[
+ \C^n=(E_0\otimes K_0)\oplus E_{\rm rem}
+\]
+in suitable coordinates, with $\dim E_{\rm rem}/n=O_d(\epsilon^2)$ and
+\[
+ \|L_{ij}-\big((H_{ij}\otimes I_{K_0})\oplus 0\big)\|_{2,n}=O_d(\epsilon).
+\]
+
+\end{lemma}
+
+\begin{proof}
+Fix noncommutative polynomials in the $z_{ij}$ representing matrix units for the algebra in Lemma~\ref{lem:lie}. Denote their evaluations by $b_{ab}$, $1\le a,b\le q$. They are uniformly bounded in operator norm. The matrix unit identities, the adjoint identities, the identity $\sum b_{aa}=I$, and the expressions of $L_{ij}$ in these units with coefficients from $H_{ij}$ all hold up to $O_d(\epsilon)$ in the normalized Hilbert--Schmidt norm. In fact, each polynomial difference belongs to the two-sided ideal generated by the relations in \eqref{eq:Lie}. A fixed finite expression as a sum of left and right multiples of the relations gives the claim by the operator norm bounds. Formal adjoints are taken by reversing words and replacing $z_{ij}$ by $z_{ji}$.
+
+We detail the rounding of the units. In the rest of the proof errors are measured in $\|\cdot\|_{2,n}$. First obtain pairwise orthogonal projections $P_a$ within $O_d(\epsilon)$ of the $b_{aa}$. At step $a$, take the Hermitian part of $b_{aa}$ and compress it to the complement of the preceding projections. These operations cost $O_d(\epsilon)$ by the adjoint and orthogonality relations. The resulting Hermitian matrix $B$ satisfies $\|B^2-B\|_{2,n}=O_d(\epsilon)$. Cutting at $1/2$ costs at most $2\|B^2-B\|_{2,n}$ by scalar functional calculus. The number of steps is fixed, and the omitted projection $I-\sum_a P_a$ has rank $O_d(n\epsilon^2)$.
+
+For $a>1$ put $W_a=P_a b_{a1}P_1$. It is within $O_d(\epsilon)$ of $b_{a1}$, so $W_a^*W_a$ and $W_a W_a^*$ are within $O_d(\epsilon)$ of $P_1$ and $P_a$. On $P_1\C^n$ the kernel thus has dimension $O_d(n\epsilon^2)$, and the same bound holds for the cokernel in $P_a\C^n$. The polar partial isometry is within $O_d(\epsilon)$ of $W_a$ since $|s-1|\le|s^2-1|$ for $s>0$. Restrict all these partial isometries to the common intersection $K_0$ of their initial spaces in $P_1\C^n$. The loss of dimension is $O_d(n\epsilon^2)$, so restriction costs $O_d(\epsilon)$ in norm. Together with the inclusion $V_1$ of $K_0$ this gives isometries $V_a$ with orthogonal ranges. Viewed as operators extended by zero, $V_a V_b^*$ approximate $b_{a1}b_{1b}$ and hence $b_{ab}$ within $O_d(\epsilon)$. Their ranges together miss only $O_d(n\epsilon^2)$ dimensions. Identifying the ranges by these isometries gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:marg}
+If $\eta$ is sufficiently small, there are $K$ and an isometry $J:E\to E_0\otimes K$ such that, for a state $\tau$ uniform on a subspace of $K$,
+\[
+ \|JYJ^*-\Omega_{m-1}\otimes\tau\|_1=O_d(\eta^{1/2}).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $L_{ij}=m a_{ij}$. Lemma~\ref{lem:projs} gives the diagonal identities in \eqref{eq:Lie} to order $O_d(\eta)$. To get the commutators, let $D_i$ be the spectral projection of $p_i=m u_i$ for $[1/2,\infty)$. Then $\|p_i-D_i\|_{2,n}=O_d(\eta)$. Positivity of $T$ gives $a_{ij}a_{ji}\le u_i$, since $a_{ij}=u_i^{1/2}C u_j^{1/2}$ for a contraction $C$ by the two by two block criterion. Consequently
+\[
+ \|(I-D_i)a_{ij}\|_{2,n}^2
+ \le n^{-1}\Tr((I-D_i)u_i)=O_d(\eta).
+\]
+It follows that $u_i a_{ij}$ differs from $a_{ij}/m$ by $O_d(\eta^{1/2})$ in $\|\cdot\|_{2,n}$. Now \eqref{eq:rowequal} and \eqref{eq:bracket2} give precisely the first relation of \eqref{eq:Lie} for $L_{ij}$ with that error.
+
+Apply Lemma~\ref{lem:matrixunits} with $\epsilon=O_d(\eta^{1/2})$. On the main summand the model for $T$ is $q\Omega_{m-1}\otimes I_{K_0}$ by \eqref{eq:canonical}, and extend it by zero on the remainder. The error after division by $n$ is $O_d(\eta^{1/2})$ in trace norm, since $\|B/n\|_1\le\sqrt d\,\|B\|_{2,n}$ on $AE$. The model has trace $q\dim K_0/n=1-O_d(\eta)$. Normalize it and embed the remaining space isometrically into $E_0$ tensored with additional dimensions of $K$. This gives the desired $J$ and $\tau=I_{K_0}/\dim K_0$ extended by zero.
+\end{proof}
+
+\section{Recovery of the full extension}
+
+The previous section identified the marginal on $AE$. For general tripartite states this would leave a great deal of freedom on $ABE$. Two properties of exterior powers remove that freedom here.
+
+\begin{lemma}\label{lem:injective}
+Let $2j>d$. Partial trace over one particle is injective on operators supported on $\bigwedge^j\C^d$. There is a constant $C_{d,j}$ such that for every auxiliary space $K$ and every operator $X$ on $\bigwedge^j\C^d\otimes K$,
+\[
+ \|X\|_1\le C_{d,j}\|(\Tr_{\rm particle}\otimes\mathrm{id}_K)(X)\|_1.
+\]
+\end{lemma}
+
+\begin{proof}
+In the exterior bases the partial trace is $X\mapsto j^{-1}\sum_i c_i X c_i^*$. Under vectorization the sum is represented by $\mathcal D=\sum_i c_i\otimes c_i$, as the matrices are real. With $\mathcal U=\mathcal D^*$ the anticommutation relations give, on bidegree $(j,j)$,
+\[
+ \mathcal D\mathcal U-\mathcal U\mathcal D=(d-2j)I .
+\]
+Indeed terms with different indices cancel in the commutator. At index $i$ the contribution is $I-c_i^*c_i\otimes I-I\otimes c_i^*c_i$. Thus
+$\|\mathcal D v\|^2=\|\mathcal U v\|^2+(2j-d)\|v\|^2$, proving injectivity.
+
+Fix a linear left inverse on the range and extend it linearly to the full matrix space. Write it as a finite sum of maps $M\mapsto B_\ell M C_\ell$ using matrix units. Tensoring with the identity on any $K$ costs at most $\sum_\ell\|B_\ell\|\|C_\ell\|$ in trace norm.
+\end{proof}
+
+\begin{proposition}\label{prop:uniformrigid}
+For even $d$ and $R=I_n/n$ the conclusion of Theorem~\ref{thm:rigid} holds with exponent $1/12$.
+\end{proposition}
+\begin{proof}
+For sufficiently small deficit, apply Proposition~\ref{prop:marg} and Lemma~\ref{lem:eta}. In the new coordinates $\sigma=J\omega J^*$ has $AE_0K$ marginal within $\epsilon=O_d(\delta(\omega)^{1/6})$ in trace norm of $\Omega_{m-1}\otimes\tau$. By the exchange symmetry of the state, the same holds with $B$ in place of $A$.
+
+Inside $A\otimes B\otimes E_0$ let $P_A$ project onto the subspace antisymmetric in $A$ and the $k$ particles of $E_0$. The intersection of its range with that of $P_-$ is $\bigwedge^m\C^d$, because the corresponding transpositions generate the symmetric group on all $m$ particles. Denote the intersection projection by $\Pi$. As these spaces depend only on $d$, there exists $c_d>0$ such that
+\[
+ (I-P_A)+(I-P_-)\ \ge\ c_d(I-\Pi).
+\]
+One can take the smallest positive eigenvalue of the left side. Tensor with $I_K$. The second term has zero expectation in $\sigma$, and the first has expectation at most $\epsilon$. Consequently $\|\sigma-\Pi\sigma\Pi\|_1\le2\sqrt{\epsilon/c_d}$ by writing the difference as $(I-\Pi)\sigma+\Pi\sigma(I-\Pi)$ and applying Cauchy--Schwarz.
+
+The partial trace over $B$ of $\Pi\sigma\Pi-\Omega_m\otimes\tau$ now has trace norm at most $\epsilon+2\sqrt{\epsilon/c_d}$. Since $2m=d+2$, Lemma~\ref{lem:injective} bounds the trace norm before taking this marginal by $O_d(\sqrt\epsilon)$. This proves the estimate for small deficit, including zero. For larger deficit enlarge the constant, using the bound $2$ on the distance between states and taking $K$ large enough to admit an isometry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigid}]
+For $\delta=\delta(\omega)>0$ sufficiently small take $h=\delta^{1/24}$ in Proposition~\ref{prop:flat}. Apply Proposition~\ref{prop:uniformrigid} in each block. Take $K$ to be the direct sum of the auxiliary spaces, $J$ the direct sum of the isometries under $ \bigoplus_j (E_0\otimes K_j)=E_0\otimes K$, and $\tau=\bigoplus_j p_j\tau_j$. Concavity gives
+\[
+ \|J\omega J^*-\Omega_m\otimes\tau\|_1
+ \le 8h^{1/4}+C'_d\sum_j p_j\delta(\omega_j)^{1/12}
+ \le 8h^{1/4}+C'_d(26\sqrt h)^{1/12}.
+\]
+This is $O_d(\delta^{1/576})$. For zero deficit use the exact part of Proposition~\ref{prop:flat}. An isometry defined on the support of $R$ extends to $E$ by enlarging $K$ if necessary. Large deficits are handled as before. Conversely $\Omega_m\otimes\tau$ has zero deficit by the calculation in Section~1 and invariance of conditional mutual information under adjoining an independent system to $E$.
+\end{proof}
+
+\begin{corollary}
+For even $d$ the only state supported on $\bigwedge^2\C^d$ with squashed entanglement $\log_2((d+2)/d)$ is $\alpha_d$. More precisely, for a constant $c'_d>0$ and every state $\rho$ with that support constraint,
+\[
+ \sq(\rho)\ \ge\ \log_2\frac{d+2}{d}
+       +c'_d\|\rho-\alpha_d\|_1^{576}.
+\]
+\end{corollary}
+\begin{proof}
+Trace out the conditioning system in \eqref{eq:rigid}. The model state has marginal $\alpha_d$. Raise the resulting inequality to the power $576$ and take the infimum over extensions. The standard extension gives equality at $\alpha_d$.
+\end{proof}
+
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to search recent papers for open problems and to follow connections between mathematics and physics. I suggested concentrating on work that had appeared since October 2026. Astra selected Wilde's question, developed the proofs, checked the matrix identities, and drafted the manuscript. The accompanying program tests the resolvent identity and the exterior power formulas in small dimensions. 
+
+\begin{thebibliography}{9}
+\bibitem{CW}
+M. Christandl and A. Winter,
+“Squashed entanglement”---an additive entanglement measure,
+\emph{J. Math. Phys.} \textbf{45} (2004), 829--840,
+\arxiv{quant-ph/0308088}.
+\bibitem{CSW}
+M. Christandl, N. Schuch and A. Winter,
+Entanglement of the antisymmetric state,
+\emph{Comm. Math. Phys.} \textbf{311} (2012), 397--422,
+\arxiv{0910.4151}.
+\bibitem{Lie}
+P. Etingof,
+\href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec01.pdf}{Representations of $\mathrm{GL}_n$, I},
+Lecture 1, \emph{Lie Groups and Lie Algebras II}, MIT OpenCourseWare, Spring 2024.
+\bibitem{Rains}
+E. M. Rains, A semidefinite program for distillable entanglement,
+\emph{IEEE Trans. Inform. Theory} \textbf{47} (2001), 2921--2933,
+\arxiv{quant-ph/0008047v2}.
+\bibitem{Wilde}
+M. M. Wilde, Squashed entanglement, PPT distillation, and the antisymmetric state,
+\href{https://hexagonmath.org/2612.00097v1}{Hexagon 2612.00097v1}, 1 December 2026.
+\bibitem{Winter}
+A. Winter, Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints,
+\emph{Comm. Math. Phys.} \textbf{347} (2016), 291--313,
+\arxiv{1507.07775}.
+\end{thebibliography}
+\end{document}
